@@ -1,0 +1,73 @@
+<mvc:View 
+    id="idProductsView"
+    controllerName="com.sg.training.crudapplication.controller.products"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m">
+    <Page id="idProductPage" title="Product Inventory Management">
+        <content>
+        <Table 
+                id="idProductsTable" 
+                items="{/results}" 
+                growing="true" 
+                growingThreshold="10"
+                alternateRowColors="true"
+                class="sapUiResponsiveMargin"
+                width="auto"
+                mode="Delete" delete=".onDelete">
+                
+                <headerToolbar>
+                    <OverflowToolbar id="idTableToolbar">
+                        <Title id="idTableTitle" text="Inventory List" level="H2"/>
+                        <ToolbarSpacer id="idSpacer"/>
+                        <SearchField id="idSearchField" width="30%" search=".onSearch" liveChange=".onSearch"/>
+                        <Button id="btnAdd" icon="sap-icon://add" type="Transparent" press=".onOpenCreateDialog"/>
+                    </OverflowToolbar>
+                </headerToolbar>
+                
+                <columns>
+                    <Column id="idColIcon" width="4rem" hAlign="Center">
+                        <Text text=""/>
+                    </Column>
+                    
+                    <Column id="idColName">
+                        <Text id="idLblName" text="Product Details"/>
+                    </Column>
+
+                    <Column id="idColSupplier" minScreenWidth="Tablet" demandPopin="true">
+                        <Text id="idLblSupplier" text="Supplier"/>
+                    </Column>
+
+                    <Column id="idColQty" minScreenWidth="Desktop" demandPopin="true">
+                        <Text id="idLblQty" text="Packaging"/>
+                    </Column>
+
+                    <Column id="idColPrice" hAlign="End">
+                        <Text id="idLblPrice" text="Unit Price"/>
+                    </Column>
+                </columns>
+
+                <items>
+                    <ColumnListItem id="idProductRow" type="Navigation" press=".onItemPress">
+                        <cells>
+                            <Avatar id="idRowAvatar" src="sap-icon://product" displaySize="S" backgroundColor="Random"/>
+                            
+                            <ObjectIdentifier 
+                                id="idObjName" 
+                                title="{ProductName}" 
+                                text="Category ID: {CategoryID}"/>
+                                
+                            <Text id="idTxtSupplier" text="ID: {SupplierID}"/>
+                            <Text id="idTxtQty" text="{QuantityPerUnit}"/>
+                            
+                            <ObjectNumber 
+                                id="idObjPrice" 
+                                number="{UnitPrice}" 
+                                unit="USD" 
+                                state="{= ${UnitPrice} > 20 ? 'Error' : 'Success' }"/>
+                        </cells>
+                    </ColumnListItem>
+                </items>
+            </Table>
+        </content>
+    </Page>
+</mvc:View>

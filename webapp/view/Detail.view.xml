@@ -1,0 +1,168 @@
+<!-- <mvc:View 
+    controllerName="com.sg.training.crudapplication.controller.Detail"
+    xmlns:mvc="sap.ui.core.mvc" 
+    xmlns:f="sap.ui.layout.form"
+    xmlns="sap.m">
+    
+    <Page id="idDetailPage" title="Product Details" showNavButton="true" navButtonPress=".onNavBack">
+        <content>
+            
+            <ObjectHeader 
+                id="idObjHeader" 
+                title="{ProductName}" 
+                number="{UnitPrice}" 
+                numberUnit="USD"
+                icon="sap-icon://product"
+                imageShape="Square"
+                responsive="true"
+                fullScreenOptimized="true">
+                
+                <statuses>
+                    <ObjectStatus id="idStatusPrice" 
+                        text="{= ${UnitPrice} > 20 ? 'Premium Tier' : 'Standard Tier' }" 
+                        state="{= ${UnitPrice} > 20 ? 'Warning' : 'Success' }" 
+                        icon="sap-icon://sys-enter-2"/>
+                </statuses>
+                
+                <attributes>
+                    <ObjectAttribute id="idAttrCat" title="Category ID" text="{CategoryID}" />
+                    <ObjectAttribute id="idAttrSup" title="Supplier ID" text="{SupplierID}" />
+                </attributes>
+            </ObjectHeader>
+
+            <IconTabBar id="idIconTabBar" expanded="true" class="sapUiResponsiveContentPadding">
+                <items>
+                    
+                    <IconTabFilter id="idTabInfo" text="General Info" icon="sap-icon://hint">
+                        
+                        <f:SimpleForm id="idSimpleForm"
+                            editable="false"
+                            layout="ResponsiveGridLayout"
+                            title="Product Specifications"
+                            labelSpanL="4" labelSpanM="4"
+                            emptySpanL="2" emptySpanM="2"
+                            columnsL="1" columnsM="1">
+                            <f:content>
+                                <Label id="idLblQty" text="Packaging" />
+                                <Text id="idTxtQty" text="{QuantityPerUnit}" />
+
+                                <Label id="idLblStock" text="Units In Stock" />
+                                <ObjectNumber id="idNumStock" 
+                                    number="{UnitsInStock}" 
+                                    state="{= ${UnitsInStock} > 0 ? 'Success' : 'Error' }"/>
+
+                                <Label id="idLblOrder" text="Units On Order" />
+                                <Text id="idTxtOrder" text="{UnitsOnOrder}" />
+
+                                <Label id="idLblReorder" text="Reorder Level" />
+                                <Text id="idTxtReorder" text="{ReorderLevel}" />
+                                
+                                <Label id="idLblDisc" text="Discontinued" />
+                                <Text id="idTxtDisc" text="{= ${Discontinued} ? 'Yes' : 'No' }" />
+                            </f:content>
+                        </f:SimpleForm>
+
+                    </IconTabFilter>
+                    
+                    <IconTabFilter id="idTabSupplier" text="Supplier Details" icon="sap-icon://supplier">
+                        <MessageStrip 
+                            id="idMsgSupplier"
+                            text="Supplier contact information and history will be integrated here in the next phase." 
+                            type="Information" 
+                            showIcon="true"/>
+                    </IconTabFilter>
+
+                </items>
+            </IconTabBar>
+
+        </content>
+    </Page>
+</mvc:View> -->
+
+<mvc:View 
+    controllerName="com.sg.training.crudapplication.controller.Detail"
+    xmlns:mvc="sap.ui.core.mvc" 
+    xmlns:f="sap.ui.layout.form"
+    xmlns="sap.m">
+    
+    <Page id="idDetailPage" title="Product Details" showNavButton="true" navButtonPress=".onNavBack">
+        
+        <headerContent>
+            <Button id="btnEdit" text="Edit" type="Emphasized" press=".onEdit" visible="{= !${viewModel>/editMode} }"/>
+            <Button id="btnSave" text="Save" type="Accept" press=".onSave" visible="{viewModel>/editMode}"/>
+        </headerContent>
+
+        <content>
+            
+            <ObjectHeader 
+                id="idObjHeader" 
+                title="{ProductName}" 
+                number="{UnitPrice}" 
+                numberUnit="USD"
+                icon="sap-icon://product"
+                imageShape="Square"
+                responsive="true"
+                fullScreenOptimized="true">
+                
+                <statuses>
+                    <ObjectStatus id="idStatusPrice" 
+                        text="{= ${UnitPrice} > 20 ? 'Premium Tier' : 'Standard Tier' }" 
+                        state="{= ${UnitPrice} > 20 ? 'Warning' : 'Success' }" 
+                        icon="sap-icon://sys-enter-2"/>
+                </statuses>
+                
+                <attributes>
+                    <ObjectAttribute id="idAttrCat" title="Category ID" text="{CategoryID}" />
+                    <ObjectAttribute id="idAttrSup" title="Supplier ID" text="{SupplierID}" />
+                </attributes>
+            </ObjectHeader>
+
+            <IconTabBar id="idIconTabBar" expanded="true" class="sapUiResponsiveContentPadding">
+                <items>
+                    
+                    <IconTabFilter id="idTabInfo" text="General Info" icon="sap-icon://hint">
+                        
+                        <f:SimpleForm id="idSimpleForm"
+                            editable="true"
+                            layout="ResponsiveGridLayout"
+                            title="Product Specifications"
+                            labelSpanL="4" labelSpanM="4"
+                            emptySpanL="2" emptySpanM="2"
+                            columnsL="1" columnsM="1">
+                            <f:content>
+                                <Label id="idLblQty1" text="Packaging" />
+                                <Text id="idTxtQty2" text="{QuantityPerUnit}" />
+
+                                <Label id="idLblStock" text="Units In Stock" />
+                                <Input id="idInpStock" 
+                                       value="{UnitsInStock}" 
+                                       editable="{viewModel>/editMode}" 
+                                       type="Number"/>
+
+                                <Label id="idLblOrder" text="Units On Order" />
+                                <Text id="idTxtOrder" text="{UnitsOnOrder}" />
+
+                                <Label id="idLblReorder" text="Reorder Level" />
+                                <Text id="idTxtReorder" text="{ReorderLevel}" />
+                                
+                                <Label id="idLblDisc" text="Discontinued" />
+                                <Text id="idTxtDisc" text="{= ${Discontinued} ? 'Yes' : 'No' }" />
+                            </f:content>
+                        </f:SimpleForm>
+
+                    </IconTabFilter>
+                    
+                    <IconTabFilter id="idTabSupplier" text="Supplier Details" icon="sap-icon://supplier">
+                        <MessageStrip 
+                            id="idMsgSupplier"
+                            text="Supplier contact information and history will be integrated here in the next phase." 
+                            type="Information" 
+                            showIcon="true"/>
+                    </IconTabFilter>
+
+                </items>
+            </IconTabBar>
+
+        </content>
+    </Page>
+</mvc:View>

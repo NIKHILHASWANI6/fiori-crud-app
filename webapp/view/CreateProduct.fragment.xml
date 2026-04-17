@@ -1,0 +1,30 @@
+<core:FragmentDefinition 
+    xmlns="sap.m" 
+    xmlns:core="sap.ui.core" 
+    xmlns:f="sap.ui.layout.form">
+    
+    <Dialog id="_IDGenDialog" title="Create New Product" contentWidth="400px">
+        <content>
+            <f:SimpleForm id="_IDGenSimpleForm" layout="ResponsiveGridLayout" columnsL="1" columnsM="1">
+                <f:content>
+                    <Label id="_IDGenLabel" text="Product Name" required="true"/>
+                    <Input id="inpNewName" placeholder="Enter name..."/>
+                    
+                    <Label id="_IDGenLabel1" text="Price (USD)"/>
+                    <Input id="inpNewPrice" type="Number" placeholder="0.00"/>
+                    
+                    <Label id="_IDGenLabel2" text="Initial Stock"/>
+                    <Input id="inpNewStock" type="Number" placeholder="0"/>
+                </f:content>
+            </f:SimpleForm>
+        </content>
+        
+        <beginButton>
+            <Button id="_IDGenButton1" text="Save" type="Emphasized" press=".onSaveNewProduct"/>
+        </beginButton>
+        <endButton>
+            <Button id="_IDGenButton2" text="Cancel" press=".onCancelCreate"/>
+        </endButton>
+    </Dialog>
+    
+</core:FragmentDefinition>
